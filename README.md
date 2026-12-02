@@ -16,6 +16,94 @@ This generalized release adapts the tested workflow with explicit target selecti
 - The scripts do not send data to external servers. The approved plan is stored in localStorage on studio.youtube.com; it contains playlist IDs and row text. Do not publish that data or screenshots of private playlists.
 - Unwanted playlists can indicate unauthorized account activity. Review Google account security, devices and third-party access independently.
 
+## Beginner's Guide — No Programming Experience Required
+
+You don't need to be a programmer to use this tool. You don't need to install Python, Git, browser extensions or any other software.
+
+The three JavaScript files contain instructions that your browser can execute directly.
+
+### Step 1 — Open YouTube Studio
+
+1. Open Microsoft Edge.
+2. Go to https://studio.youtube.com/
+3. Sign in to your YouTube account.
+4. Click **Content** in the left-hand menu.
+5. Select the **Playlists** tab.
+6. Make sure you are managing the correct channel.
+7. Select 50 rows per page, if available.
+
+The original workflow was tested using Microsoft Edge and the Portuguese (Portugal) interface.
+
+### Step 2 — Learn how to run a script
+
+1. Open one of the JavaScript (.js) files directly on GitHub. Alternatively, if you have downloaded the files to your computer, right-click the file and select Open with → Notepad (or any plain-text editor).
+Important: Do not double-click downloaded JavaScript files. These scripts are designed to run inside your browser's developer console, not directly in Windows.
+
+2. Read and review the code. If you cannot understand what it does, ask someone with programming experience to help you.
+3. Use the **Copy raw file** button to copy the code.
+4. Return to the YouTube Studio tab.
+5. Press **F12** on your keyboard.
+6. Select the **Console** tab.
+7. Paste the reviewed code into the console and press Enter.
+
+Never execute code from untrusted sources or bypass browser security warnings.
+
+### Step 3 — Count your playlists
+
+Open [01-inventory.js](01-inventory.js) and follow the instructions above.
+
+This script collects information about your playlists across multiple pages.
+
+It does not delete anything.
+
+Check that the reported number matches the total displayed in YouTube Studio.
+
+### Step 4 — Choose which playlists to delete
+
+Open [02-protect-playlists.js](02-protect-playlists.js) and run it using the same procedure.
+
+Enter the numbers of the unwanted playlists.
+
+For example, entering `1-20,25` selects playlists 1 through 20 and playlist 25.
+
+All unselected playlists are protected.
+
+Carefully review both lists before approving the deletion plan.
+
+### Step 5 — Test the automatic deletion
+
+Open [03-cleaner.js](03-cleaner.js) and run it.
+
+Start with a limit of three playlists.
+
+Check that the correct playlists have been deleted and that your legitimate playlists remain.
+
+### Step 6 — Complete the cleanup
+
+If the test was successful, run the third script again and enter a larger limit.
+
+Avoid interacting with YouTube Studio while the script is running.
+
+### How to stop the script
+
+Enter the following command in the browser console:
+
+`window.stopPlaylistCleaner = true`
+
+An already-confirmed deletion cannot be undone.
+
+### Final verification
+
+Run the inventory script again and check that all your legitimate playlists remain.
+
+If unwanted playlists are still present, create a new deletion plan.
+
+### Important
+
+This project is currently in beta. The original implementation successfully removed 223 unwanted playlists, but the generalized public version requires further testing.
+
+Playlist deletion is permanent.
+
 ## Usage
 
 1. Open https://studio.youtube.com/ and select Content > Playlists. Clear filters. Use Portuguese (Portugal), the tested interface language. Choose 50 rows per page if available.
